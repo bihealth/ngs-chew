@@ -1,3 +1,0 @@
-dash
-plotly
-dash-bootstrap-components

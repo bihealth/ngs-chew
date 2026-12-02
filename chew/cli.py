@@ -60,7 +60,6 @@ def cli(ctx: click.Context, verbose: bool):
     default=True,
     help="Enable bcftools roh step (default: yes)",
 )
-@click.option("--write-vcf/--no-write-vcf", default=False, help="Enable writing of call VCF.")
 @click.pass_context
 def cli_fingerprint(
     ctx: click.Context,

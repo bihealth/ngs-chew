@@ -1,6 +1,7 @@
 .idea/
 
 /*.npz
+/chew-comparison.*.txt
 
 # Created by https://www.gitignore.io/api/vim,linux,emacs,python
 # Edit at https://www.gitignore.io/?templates=vim,linux,emacs,python
@@ -218,3 +219,6 @@ tags
 
 # ignore direnv envrc
 /.envrc
+
+# ruff
+.ruff_cache/

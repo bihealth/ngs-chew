@@ -77,7 +77,7 @@ def write_vcf(tmpdir: str, sample: str, release: str, autosomal_fingerprint) -> 
                 POS=site.pos,
                 ID=[],
                 REF="N",
-                ALT=[vcfpy.Substitution(vcfpy.SNV, "A")],
+                ALT=[vcfpy.Substitution(vcfpy.SNV, "A")],  # type: ignore[arg-type]
                 QUAL=None,
                 FILTER=[],
                 INFO={},
