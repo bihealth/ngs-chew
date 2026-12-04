@@ -183,37 +183,39 @@ def cli_plot_var_het(
     plot_var_het.run(config)
 
 
-if have_dash_installed:
-
-    @cli.command("serve", help="Run report server")  # type: ignore[attr-defined]
-    @click.option(
-        "--annos-tsv",
-        default=None,
-        required=False,
-        help="Optional TSV file with further annotations",
-    )
-    @click.option("--strip-suffix", default="", help="Suffix to strip from sample names")
-    @click.argument("cohort_ped")
-    @click.argument("fingerprints", nargs=-1)
-    @click.pass_context
-    def cli_serve(
-        ctx: click.Context,
-        annos_tsv: typing.Optional[str],
-        strip_suffix: str,
-        cohort_ped: str,
-        fingerprints: typing.List[str],
-    ):
-        if not fingerprints:
-            logger.warn("No fingerprints given!")
-            return
-
-        from chew import serve
-
-        config = serve.Config(
-            verbosity=2 if ctx.obj["verbose"] else 1,
-            strip_suffix=strip_suffix,
-            cohort_ped=cohort_ped,
-            fingerprints=fingerprints,
-            annos_tsv=annos_tsv,
+@cli.command("serve", help="Run report server")  # type: ignore[attr-defined]
+@click.option(
+    "--annos-tsv",
+    default=None,
+    required=False,
+    help="Optional TSV file with further annotations",
+)
+@click.option("--strip-suffix", default="", help="Suffix to strip from sample names")
+@click.argument("cohort_ped")
+@click.argument("fingerprints", nargs=-1)
+@click.pass_context
+def cli_serve(
+    ctx: click.Context,
+    annos_tsv: typing.Optional[str],
+    strip_suffix: str,
+    cohort_ped: str,
+    fingerprints: typing.List[str],
+):
+    if not have_dash_installed:
+        raise click.ClickException(
+            "ngs-chew serve needs the serve extra, install it with: pip install 'ngs-chew[serve]'"
         )
-        serve.run(config)
+    if not fingerprints:
+        logger.warn("No fingerprints given!")
+        return
+
+    from chew import serve
+
+    config = serve.Config(
+        verbosity=2 if ctx.obj["verbose"] else 1,
+        strip_suffix=strip_suffix,
+        cohort_ped=cohort_ped,
+        fingerprints=fingerprints,
+        annos_tsv=annos_tsv,
+    )
+    serve.run(config)

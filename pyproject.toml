@@ -54,6 +54,7 @@ ngs-chew = "chew.cli:cli"
 
 [dependency-groups]
 dev = [
+    "ngs-chew[serve]",
     "pytest>=8",
     "pytest-cov>=6",
     "pytest-click>=1",
