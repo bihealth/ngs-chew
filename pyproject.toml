@@ -1,0 +1,120 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ngs-chew"
+dynamic = ["version"]
+description = "NGS Chew"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Manuel Holtgrewe", email = "manuel.holtgrewe@bih-charite.de" }]
+requires-python = ">=3.11"
+keywords = ["bioinformatics"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "attrs",
+    "cattrs",
+    "click",
+    "logzero",
+    "numpy",
+    "pandas",
+    "plotly",
+    "pyarrow",
+    "pysam",
+    "scipy",
+    "tqdm",
+    "vcfpy",
+]
+
+[project.optional-dependencies]
+serve = [
+    "dash",
+    "plotly",
+    "dash-bootstrap-components",
+]
+
+[project.urls]
+Homepage = "https://github.com/bihealth/ngs-chew"
+Documentation = "https://ngs-chew.readthedocs.io"
+Changelog = "https://github.com/bihealth/ngs-chew/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ngs-chew = "chew.cli:cli"
+
+[dependency-groups]
+dev = [
+    "ngs-chew[serve]",
+    "pytest>=8",
+    "pytest-cov>=6",
+    "pytest-click>=1",
+    "pyfakefs>=3.7.1",
+    "ruff>=0.14",
+    "mypy>=1.14",
+    { include-group = "docs" },
+]
+docs = [
+    "sphinx>=8",
+    "furo",
+]
+# Tools for regenerating the fingerprint sites in misc/sites.
+misc = [
+    "snakemake",
+    "snakefmt",
+    "jupyterlab",
+    "scikit-learn",
+    "polars",
+    "matplotlib",
+    "plotly-express",
+]
+
+[tool.hatch.version]
+# Single source of the version; release-please updates this file.
+path = "chew/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chew"]
+
+[tool.hatch.build.targets.sdist]
+# tests/data holds large Git LFS files.
+exclude = [".github", "/misc", "/tests/data"]
+
+[tool.ruff]
+line-length = 100
+# black and flake8 never checked the notebooks in misc/.
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "C90", "I"]
+# Line length is left to the formatter, as before with black + flake8.
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 18
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["chew"]
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=chew --cov=tests --cov-report=xml --strict-markers"
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.coverage.run]
+omit = ["chew/version.py"]

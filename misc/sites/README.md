@@ -5,7 +5,7 @@ This directory contains the documentation on the `ngs-chew` sites are computed a
 ## Site Selection
 
 The details can be found in the `select-auto` and `select-xy` directories.
-To rerun it, obtain dbSNP GRCh37/GRCh38 files and `pip -r install /requirements/misc.txt`.
+To rerun it, obtain dbSNP GRCh37/GRCh38 files and `uv sync --group misc`.
 Then run the following:
 
 ```
