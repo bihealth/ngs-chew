@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.10.0](https://github.com/bihealth/ngs-chew/compare/v0.9.4...v0.10.0) (2026-12-04)
+
+
+### Features
+
+* migrate to pyproject.toml, uv and ruff ([#95](https://github.com/bihealth/ngs-chew/issues/95)) ([ecb573d](https://github.com/bihealth/ngs-chew/commit/ecb573dff08e39de3b6d4c2bb20d4e6ee99b5b88))
+
+
+### Bug Fixes
+
+* declare the --write-vcf option of ngs-chew fingerprint only once ([ecb573d](https://github.com/bihealth/ngs-chew/commit/ecb573dff08e39de3b6d4c2bb20d4e6ee99b5b88))
+* return plain int counts from compute_sample_stats ([ecb573d](https://github.com/bihealth/ngs-chew/commit/ecb573dff08e39de3b6d4c2bb20d4e6ee99b5b88))
+
+
+### Documentation
+
+* Add installation requirements for successfully running ngs-chew ([#74](https://github.com/bihealth/ngs-chew/issues/74)) ([5395d48](https://github.com/bihealth/ngs-chew/commit/5395d48a68160d728b7acfec933d701bb4b10e90))
+* drop the html_static_path entry for the missing _static folder ([ecb573d](https://github.com/bihealth/ngs-chew/commit/ecb573dff08e39de3b6d4c2bb20d4e6ee99b5b88))
+
 ### [0.9.4](https://www.github.com/bihealth/ngs-chew/compare/v0.9.3...v0.9.4) (2024-02-21)
 
 
