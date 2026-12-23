@@ -4243,16 +4243,16 @@ wheels = [
 
 [[package]]
 name = "snakefmt"
-version = "2.1.0"
+version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "black" },
     { name = "click" },
     { name = "shfmt-py" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/13/d3/c414af23ff5377ee4203efb0a080c2954be232a121c8bb04b13ceaf46abe/snakefmt-2.1.0.tar.gz", hash = "sha256:6a6ce79ff5b0ee18888896cb1660eb888a41592dbc36dccfd2c4f2a161d6dd7f", size = 190061, upload-time = "2026-10-14T04:44:39.245Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/31/f1dc8274909a0b83a348df09996a3661cb82f2e6d3a8167b515c00632ae0/snakefmt-2.1.1.tar.gz", hash = "sha256:f620cc535c4b2f95a133940f4b0c94247d3df38a29dac332367b53430d7e3181", size = 198766, upload-time = "2026-12-13T19:19:39.232Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/5b/befabe163eb6b25b08f5e667c011f7489d70f4b6fe50c094de53e6a5c05c/snakefmt-2.1.0-py3-none-any.whl", hash = "sha256:0b40e563d21b09e6ea7224f260145b2f2061ace9ada2a4cbdf1deb8c8ce5592d", size = 49033, upload-time = "2026-10-14T04:44:37.976Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/91/b0198a80b534fc628bc59556e006dc81fdc6fa52460d0d9180ca6196b82e/snakefmt-2.1.1-py3-none-any.whl", hash = "sha256:0713bafcafd00edb44fd68a296b1efc1f244ae2a6e3477f7dba8c7cc76246b47", size = 51205, upload-time = "2026-12-13T19:19:38.375Z" },
 ]
 
 [[package]]
